@@ -1,0 +1,13 @@
+{
+  "name": "xiangyushi-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio site. Tailwind is compiled to styles.css at build time; the output is committed so GitHub Pages serves it as-is.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

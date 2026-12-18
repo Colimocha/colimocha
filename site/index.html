@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiangyu Shi — Software Engineer</title>
+    <meta name="description"
+      content="Software engineer with an M.S. in Computer Science from RIT. REST APIs, event-driven cloud infrastructure, real-time services, full-stack products, and applied AI.">
+    <link rel="canonical" href="https://xiangyushi.dev/">
+
+    <meta name="theme-color" content="#05070C">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Xiangyu Shi">
+    <meta property="og:url" content="https://xiangyushi.dev/">
+    <meta property="og:title" content="Xiangyu Shi — Software Engineer">
+    <meta property="og:description"
+      content="Software engineer in Rochester, NY. Distributed services, event pipelines, and full-stack products. M.S. in Computer Science, RIT.">
+    <meta property="og:image" content="https://xiangyushi.dev/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Xiangyu Shi, software engineer, beside a portrait photo.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Xiangyu Shi — Software Engineer">
+    <meta name="twitter:description"
+      content="Software engineer in Rochester, NY. Distributed services, event pipelines, and full-stack products. M.S. in Computer Science, RIT.">
+    <meta name="twitter:image" content="https://xiangyushi.dev/images/og-card.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Latin families, needed by both locales. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+      (function () {
+        function resolveLang() {
+          try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'zh') return s; } catch (e) { }
+          var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+          return nav.indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+        var lang = resolveLang();
+        window.__i18nResolve = resolveLang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+
+        // The Han families are two of Google's largest and are dead weight for
+        // an English reader, so they are only requested when the page is
+        // actually in Chinese.
+        if (lang === 'zh') {
+          var cjk = document.createElement('link');
+          cjk.rel = 'stylesheet';
+          cjk.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+Mono+SC:wght@400&display=swap';
+          document.head.appendChild(cjk);
+        }
+
+        // Set by the same inline script that clears it, at the end of body.
+        document.documentElement.classList.add('i18n-pending');
+      })();
+    </script>
+  </head>
+
+  <body class="grain bg-canvas font-sans text-ink antialiased">
+
+    <a href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-lg focus:top-lg focus:z-50 focus:rounded-md focus:bg-accent focus:px-lg focus:py-sm focus:text-button focus:text-canvas">Skip
+      to content</a>
+
+    <!-- ================================================================
+         Left rail. On desktop this is the page's whole chrome: outline,
+         availability, and local time. Replaces the horizontal header.
+         ================================================================ -->
+    <aside
+      class="fixed bottom-status left-0 top-0 z-40 hidden w-rail flex-col border-r border-line bg-canvas/70 backdrop-blur lg:flex">
+      <div class="border-b border-line px-lg py-lg">
+        <p class="label-tight">~/xiangyu/portfolio</p>
+        <a href="#top" class="mt-xs block font-display text-headline font-medium" data-i18n="brand">Xiangyu Shi</a>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md" aria-label="Sections" data-i18n-aria="nav.sections">
+        <ul>
+          <li><a href="#about" class="rail-link" data-spy="about"><span class="rail-index">01</span><span
+                data-i18n="nav.about">About</span></a></li>
+          <li><a href="#roles" class="rail-link" data-spy="roles"><span class="rail-index">02</span><span
+                data-i18n="nav.roles">Roles</span></a></li>
+          <li><a href="#education" class="rail-link" data-spy="education"><span class="rail-index">03</span><span
+                data-i18n="nav.education">Education</span></a></li>
+          <li><a href="#skills" class="rail-link" data-spy="skills"><span class="rail-index">04</span><span
+                data-i18n="nav.skills">Skills</span></a></li>
+          <li><a href="#experience" class="rail-link" data-spy="experience"><span class="rail-index">05</span><span
+                data-i18n="nav.experience">Experience</span></a></li>
+          <li><a href="#projects" class="rail-link" data-spy="projects"><span class="rail-index">06</span><span
+                data-i18n="nav.projects">Projects</span></a></li>
+          <li><a href="#contact" class="rail-link" data-spy="contact"><span class="rail-index">07</span><span
+                data-i18n="nav.contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="border-t border-line px-lg py-md">
+        <p class="flex items-center gap-xs"><span class="live-dot"></span><span class="label-tight"
+            data-i18n="rail.status">Seeking new roles</span></p>
+        <p class="mt-sm label-tight"><span data-i18n="rail.location">Rochester, NY</span> · <span
+            data-clock>--:--</span></p>
+      </div>
+    </aside>
+
+    <!-- Mobile / tablet header -->
+    <header class="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur lg:hidden">
+      <div class="flex h-14 items-center justify-between px-lg">
+        <a href="#top" class="font-display text-body font-medium" data-i18n="brand">Xiangyu Shi</a>
+        <div class="flex items-center gap-xs">
+          <div class="relative" data-lang-switch>
+            <button type="button"
+              class="flex items-center gap-xs rounded-md border border-line px-sm py-[5px] label-tight text-ink transition-colors hover:bg-raise"
+              aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle>
+              <span data-lang-current>EN</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div
+              class="absolute right-0 top-full z-50 mt-xs hidden min-w-[200px] overflow-hidden rounded-md border border-line-hi bg-raise shadow-glass"
+              role="menu" data-lang-menu>
+              <button type="button" role="menuitemradio" aria-checked="false" data-lang="en"
+                class="flex w-full px-md py-sm text-left text-caption text-ink transition-colors hover:bg-surface">English</button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh"
+                class="flex w-full px-md py-sm text-left text-caption text-ink transition-colors hover:bg-surface">Simplified
+                Chinese (中文)</button>
+            </div>
+          </div>
+          <button class="flex size-9 items-center justify-center rounded-md border border-line text-ink"
+            aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="hidden border-t border-line bg-surface px-lg py-md lg:hidden" data-menu
+        aria-label="Sections" data-i18n-aria="nav.sections">
+        <a href="#about" class="block py-xs text-body text-ink" data-i18n="nav.about">About</a>
+        <a href="#roles" class="block py-xs text-body text-ink" data-i18n="nav.roles">Roles</a>
+        <a href="#education" class="block py-xs text-body text-ink" data-i18n="nav.education">Education</a>
+        <a href="#skills" class="block py-xs text-body text-ink" data-i18n="nav.skills">Skills</a>
+        <a href="#experience" class="block py-xs text-body text-ink" data-i18n="nav.experience">Experience</a>
+        <a href="#projects" class="block py-xs text-body text-ink" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" class="block py-xs text-body text-ink" data-i18n="nav.contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="scroll-mt-14 lg:pb-status lg:pl-rail">
+
+      <!-- Hero -->
+      <section id="top" class="relative overflow-hidden">
+        <div
+          class="pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(124,92,255,0.20),transparent_70%)]"
+          aria-hidden="true"></div>
+        <div
+          class="pointer-events-none absolute bottom-0 left-1/4 h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(127,231,255,0.07),transparent_70%)]"
+          aria-hidden="true"></div>
+
+        <div
+          class="relative mx-auto flex max-w-[1120px] flex-col px-lg pb-xxl pt-xxl lg:min-h-[calc(100dvh-28px)] lg:flex-row lg:items-center lg:gap-xxl lg:py-section">
+
+          <div class="lg:flex-1">
+            <p class="reveal reveal-1 flex items-center gap-sm">
+              <span class="live-dot"></span>
+              <span class="label" data-i18n="hero.badge">Seeking software engineer roles</span>
+            </p>
+
+            <h1 class="reveal reveal-2 mt-lg font-display text-display-xxl font-medium" data-i18n="hero.name">Xiangyu
+              Shi</h1>
+
+            <p class="reveal reveal-3 mt-sm font-display text-display-md text-ink-mute" data-i18n="hero.title">Software
+              that works when reality gets messy.</p>
+
+            <p class="reveal reveal-4 mt-lg prose-measure text-body-lg text-ink-mute" data-i18n="hero.blurb">
+              Software engineer in Rochester, NY, with an M.S. in Computer Science from RIT. I work across the stack:
+              telemetry pipelines handling millions of messages a day, and web apps I've taken from 0 to 1. I do my best
+              work on small teams, owning a feature from schema to deploy.
+            </p>
+
+            <div class="reveal reveal-5 mt-xl flex flex-wrap items-center gap-md">
+              <a href="mailto:xiangyu.shi.dev@gmail.com"
+                class="rounded-md bg-accent px-lg py-[11px] text-button font-medium text-canvas transition-opacity hover:opacity-90"
+                data-i18n="hero.email">Email me</a>
+              <a href="resume.pdf"
+                class="rounded-md border border-line px-lg py-[11px] text-button font-medium text-ink transition-colors hover:bg-raise"
+                data-i18n="hero.resume">Résumé</a>
+              <a href="https://github.com/colimocha" target="_blank" rel="noopener"
+                class="flex size-10 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-raise"
+                aria-label="GitHub">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
+              </a>
+              <a href="https://linkedin.com/in/xiangyu-shi" target="_blank" rel="noopener"
+                class="flex size-10 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-raise"
+                aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portrait and readout live in one window, so the photo reads as
+               instrumentation rather than as a hero image bleeding to the edge. -->
+          <div class="reveal reveal-3 mt-xxl w-full lg:mt-0 lg:w-[40%] lg:flex-none">
+            <div class="overflow-hidden rounded-xl border border-line bg-surface/60 shadow-glass backdrop-blur">
+              <div class="flex items-center gap-xs border-b border-line px-md py-[9px]">
+                <span class="size-[9px] rounded-full bg-[#ff5f57]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#febc2e]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#28c840]" aria-hidden="true"></span>
+                <span class="ml-sm label-tight">~/xiangyu</span>
+              </div>
+              <div class="relative aspect-[5/4] w-full overflow-hidden lg:aspect-[4/5]">
+                <picture>
+                  <source type="image/webp"
+                    srcset="images/headshot-480.webp 480w, images/headshot-880.webp 880w, images/headshot-1400.webp 1400w"
+                    sizes="(min-width: 1024px) 40vw, 100vw">
+                  <img src="images/headshot-880.jpg" width="880" height="1322" fetchpriority="high" decoding="async"
+                    alt="Xiangyu Shi, wearing glasses and a blue blazer, photographed against a grey studio backdrop."
+                    class="h-full w-full object-cover object-[center_22%]">
+                </picture>
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface to-transparent"
+                  aria-hidden="true"></div>
+              </div>
+              <div class="border-t border-line px-md py-md font-mono text-micro">
+                <p class="text-ink-mute"><span class="text-live">$</span> whoami</p>
+                <p class="mt-[2px] text-ink">Software Engineer</p>
+                <p class="mt-sm text-ink-mute"><span class="text-live">$</span> cat stack.txt</p>
+                <p class="mt-[2px] text-ink">TypeScript · C# · Java · Python · PostgreSQL · AWS · Azure</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="anchor relative border-t border-line">
+        <div class="mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">01</span>
+            <span class="label">~/about</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="about.title">About</h2>
+          <p class="mt-sm prose-measure text-body text-ink-mute" data-i18n="about.subhead">How I work, and what I'm like
+            when things get hard.</p>
+
+          <p class="mt-xl max-w-3xl text-subhead text-ink" data-i18n="about.statement">Different stacks, different
+            problems: industrial telemetry, live captions for deaf students, hotel websites, a behavioral health
+            platform. What I'm good at, in all of them, is landing in a codebase I didn't write, finding the part that's
+            actually broken, and getting the fix shipped.</p>
+
+          <ul class="mt-xxl max-w-3xl">
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="about.w1.title">I stay on it past the merge</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="about.w1.body">Owning a service means the deploy, the
+                incidents, and the ticket that lands three weeks later, not just the pull request.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="about.w2.title">I go to the data before I form a theory
+              </h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="about.w2.body">Root cause usually shows up in
+                telemetry before it shows up in the code. Data is the evidence, so I would rather read logs for ten
+                minutes than guess for an hour.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="about.w3.title">I write in their style and bring the
+                complexity down</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="about.w3.body">I follow the conventions already in the
+                codebase, then push the parts that are O(n) toward O(log n) or O(1), keeping behavior identical.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Roles -->
+      <section id="roles" class="anchor relative border-t border-line">
+        <div class="mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">02</span>
+            <span class="label">~/roles</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="roles.title">Roles I'm seeking</h2>
+          <p class="mt-sm prose-measure text-body text-ink-mute" data-i18n="roles.subhead">Six directions I'd take, with
+            the work behind each. <a href="#skills" class="text-accent underline underline-offset-2">Full tech list
+              under Skills.</a></p>
+
+          <ul class="mt-xl grid gap-x-xxl md:grid-cols-2">
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.se.title">Software Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.se.body">Owning a service end to end — schema,
+                API, deploy — on small teams where that is the job.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.fs.title">Full-Stack Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.fs.body">Database schema through to the
+                interface, shipped as one piece of work.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.be.title">Back-End Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.be.body">APIs and services that stay fast,
+                observable, and simple to operate.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.ai.title">AI/ML Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.ai.body">Applied ML and LLM work that ships:
+                computer vision, model pipelines, and agent workflows.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.db.title">Database Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.db.body">Schema design, query tuning, and
+                indexes that keep endpoints fast under real traffic.</p>
+            </li>
+            <li class="border-t border-line py-lg">
+              <h3 class="text-headline font-medium" data-i18n="roles.fe.title">Front-End Engineer</h3>
+              <p class="mt-xs text-body text-ink-mute" data-i18n="roles.fe.body">Interfaces that load fast, hold up at
+                any screen size, and work with a screen reader.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="anchor relative border-t border-line">
+        <div class="mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">03</span>
+            <span class="label">~/education</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="education.title">Education</h2>
+
+          <div class="mt-xl space-y-xxl">
+            <article>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-lg gap-y-xs border-b border-line pb-sm">
+                <h3 class="font-display text-display-md font-medium">Rochester Institute of Technology<span
+                    class="sr-only" data-i18n="edu.ms.sr">, M.S. Computer Science</span></h3>
+                <p class="label" data-i18n="edu.ms.comment">M.S. Computer Science · Dec 2025</p>
+              </div>
+
+              <div class="mt-lg grid gap-x-xl gap-y-lg md:grid-cols-2 xl:grid-cols-3">
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.ms.cat1">AI / Machine Learning</h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.ms.list1">Machine Learning &amp; AI Principles
+                    · Computer Vision · Python for AI/ML</p>
+                </div>
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.ms.cat2">Data Science &amp; Data Engineering
+                  </h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.ms.list2">Big Data Frameworks &amp; Analytics
+                    · Database Internals &amp; Storage Engines · Statistical Modeling &amp; Data Mining</p>
+                </div>
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.ms.cat3">Software Engineering &amp; Systems
+                  </h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.ms.list3">Object-Oriented Design &amp;
+                    Architecture · Core Languages &amp; Ecosystems · Algorithms &amp; Data Structures · Networking &amp;
+                    Distributed Systems · Building a Project End to End</p>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-lg gap-y-xs border-b border-line pb-sm">
+                <h3 class="font-display text-display-md font-medium">Rochester Institute of Technology<span
+                    class="sr-only" data-i18n="edu.bs.sr">, B.S. Web &amp; Mobile Computing</span></h3>
+                <p class="label" data-i18n="edu.bs.comment">B.S. Web &amp; Mobile Computing · May 2023</p>
+              </div>
+
+              <div class="mt-lg grid gap-x-xl gap-y-lg md:grid-cols-2">
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.bs.cat1">Front-End &amp; UI/UX Development
+                  </h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.bs.list1">Client-Side Web Engineering · UI/UX
+                    Design &amp; Prototyping · Digital Visual Assets</p>
+                </div>
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.bs.cat2">Back-End, Databases &amp; Systems
+                  </h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.bs.list2">Server-Side Development · Relational
+                    &amp; NoSQL Databases · Network &amp; Systems Fundamentals</p>
+                </div>
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.bs.cat3">Mobile Application Development</h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.bs.list3">Native &amp; Multi-Platform Mobile
+                    Apps · Mobile Data &amp; Cloud Integration · Shipping a Mobile App</p>
+                </div>
+                <div>
+                  <h4 class="text-body font-medium text-ink" data-i18n="edu.bs.cat4">Core Software Development</h4>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="edu.bs.list4">Software Design &amp; Best Practices
+                    · Core Programming Foundations · Applied Mathematics &amp; Statistics · Team Project Management</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="anchor relative border-t border-line">
+        <div class="mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">04</span>
+            <span class="label">~/skills</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="skills.title">Skills</h2>
+          <p class="mt-sm prose-measure text-body text-ink-mute" data-i18n="skills.subhead">Everything I've used enough
+            to be useful with.</p>
+
+          <!-- Multi-column rather than a grid: the groups are wildly different
+               heights, and a grid would stretch each row to its tallest member. -->
+          <div class="mt-xl gap-x-xxl md:columns-2">
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.lang.comment">Programming Languages
+                </h3>
+                <p class="label-tight">~/lang.ts</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Python</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">JavaScript</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">TypeScript</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Java</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">C#</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">C++</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">SQL</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.ai.comment">AI / ML</h3>
+                <p class="label-tight">~/ai-ml.py</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">PyTorch</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Computer Vision</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Deep Learning</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Graph Neural Networks
+                </li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Model Quantization</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">LLM Integration</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Generative AI</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">LLM fine-tuning</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Prompt Engineering</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Model Evaluation</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Data Preprocessing</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">TensorFlow</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">scikit-learn</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.aitools.comment">AI Tools</h3>
+                <p class="label-tight">~/tools.md</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Cursor</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Claude Code</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">ChatGPT</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">GitHub Copilot</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Gemini</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Agent Workflows</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.be.comment">Back End</h3>
+                <p class="label-tight">~/backend.ts</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Node.js</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Express.js</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">NestJS</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">FastAPI</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">ASP.NET / .NET Core</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Spring Boot</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">REST APIs</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">GraphQL</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Microservices</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Distributed Systems</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">RabbitMQ</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Service Bus</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">WebSockets</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">JWT</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.fe.comment">Front End &amp; Mobile
+                </h3>
+                <p class="label-tight">~/frontend.tsx</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">React.js</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Next.js</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Angular</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Vue.js</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">HTML5</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">CSS3</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Tailwind CSS</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Responsive UI</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Accessibility</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">iOS / Android</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.db.comment">Databases &amp; Data
+                </h3>
+                <p class="label-tight">~/db.sql</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">PostgreSQL</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">MySQL</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Microsoft SQL Server</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">MongoDB</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Cosmos DB</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Redis</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">SQLite</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">NoSQL</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">KQL</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Schema Design</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Indexing &amp; Query
+                  Tuning</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.cloud.comment">Cloud &amp; DevOps
+                </h3>
+                <p class="label-tight">~/cloud-devops.yml</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">AWS</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Azure</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Azure Functions</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Azure Container Apps</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Azure Service Bus</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Azure Event Hubs</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Docker</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Linux</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Git</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">GitHub Actions</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">CI/CD</li>
+              </ul>
+            </div>
+
+            <div class="break-inside-avoid border-t border-line py-lg">
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-display text-headline font-medium" data-i18n="skills.test.comment">Testing</h3>
+                <p class="label-tight">~/tests.test.ts</p>
+              </div>
+              <ul class="mt-md flex flex-wrap gap-xs">
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Jest</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">pytest</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">xUnit</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Unit Testing</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">E2E Testing</li>
+                <li class="rounded border border-line bg-raise/60 px-sm py-[5px] text-caption">Test Case Design</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="anchor relative border-t border-line">
+        <div class="mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">05</span>
+            <span class="label">~/experience</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="experience.title">Experience</h2>
+          <p class="mt-sm prose-measure text-body text-ink-mute" data-i18n="experience.subhead">Where I've shipped
+            production software.</p>
+
+          <div class="mt-xl">
+
+
+
+            <details class="disclosure border-t border-line">
+              <summary class="flex items-start justify-between gap-lg py-lg">
+                <div class="min-w-0">
+                  <h3 class="text-headline font-medium">Ecolab</h3>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="exp.ecolab.role">Software Engineer Intern</p>
+                  <p class="mt-xs label-tight sm:hidden" data-i18n="exp.ecolab.dates">Jan 2024 - Aug 2024</p>
+                </div>
+                <div class="mt-[3px] flex shrink-0 items-center gap-md">
+                  <p class="hidden label sm:block" data-i18n="exp.ecolab.dates">Jan 2024 - Aug 2024</p>
+                  <svg class="disclosure-chevron text-ink-mute" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </summary>
+              <div class="disclosure-body">
+                <div>
+                  <div class="pb-lg">
+                    <ul class="bullets prose-measure space-y-sm text-body text-ink-mute">
+                      <li data-i18n="exp.ecolab.b1">Built serverless telemetry pipelines in C# / .NET Core on Azure
+                        Functions, Event Hubs, and Service Bus, handling 5M+ messages a day from a 100,000-device fleet
+                        worldwide.</li>
+                      <li data-i18n="exp.ecolab.b2">Optimized Cosmos DB queries over 1M+ production records with key
+                        indexes, query rewrites, and snapshot tables.</li>
+                      <li data-i18n="exp.ecolab.b3">Turned hardware contracts into stable, versioned API schemas exposed
+                        over REST.</li>
+                      <li data-i18n="exp.ecolab.b4">Deployed the services as containers on Azure Container Apps, holding
+                        xUnit coverage above 90% as the schemas evolved.</li>
+                      <li data-i18n="exp.ecolab.b5">Investigated field device failures in Azure Data Explorer (KQL) to
+                        find root causes and resolve production incidents.</li>
+                      <li data-i18n="exp.ecolab.b6">Used GitHub Copilot for code review, PR summaries, test cases, and
+                        getting up to speed on unfamiliar code.</li>
+                    </ul>
+                    <p class="mt-lg label-tight">C# · .NET Core · xUnit · Azure Functions · Event Hubs · Service Bus ·
+                      Cosmos DB · Container Apps · KQL</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="disclosure border-t border-line">
+              <summary class="flex items-start justify-between gap-lg py-lg">
+                <div class="min-w-0">
+                  <h3 class="text-headline font-medium">Center on Access Technology, RIT/NTID</h3>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="exp.tigerchat.role">Software Engineer (Part-Time
+                    On-Campus)
+                  </p>
+                  <p class="mt-xs label-tight sm:hidden" data-i18n="exp.tigerchat.dates">Aug 2022 - Dec 2023, Aug 2024 -
+                    Dec 2024</p>
+                </div>
+                <div class="mt-[3px] flex shrink-0 items-center gap-md">
+                  <p class="hidden label sm:block" data-i18n="exp.tigerchat.dates">Aug 2022 - Dec 2023, Aug 2024 -
+                    Dec 2024</p>
+                  <svg class="disclosure-chevron text-ink-mute" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </summary>
+              <div class="disclosure-body">
+                <div>
+                  <div class="pb-lg">
+                    <ul class="bullets prose-measure space-y-sm text-body text-ink-mute">
+                      <li data-i18n="exp.tigerchat.b1">Built a real-time speech-to-text captioning app in C# and .NET
+                        Core, used by 200+ deaf and hard-of-hearing students across 50+ meetings and events.</li>
+                      <li data-i18n="exp.tigerchat.b2">Led the design of the async message pipeline: RabbitMQ with
+                        persistent WebSockets, plus acknowledgment and reconnection strategies that eliminated packet
+                        loss in live captioning.</li>
+                      <li data-i18n="exp.tigerchat.b3">Profiled the message-processing chain and removed latency
+                        bottlenecks, cutting end-to-end caption latency by nearly 40%.</li>
+                      <li data-i18n="exp.tigerchat.b4">Ran accessibility test cycles for PopSign, an ASL learning app
+                        from the Georgia Tech and Google teams.</li>
+                      <li data-i18n="exp.tigerchat.b5">Used GitHub Copilot for code generation, review, pull requests,
+                        and test cases.</li>
+                    </ul>
+                    <p class="mt-lg label-tight">C# · .NET Core · RabbitMQ · WebSockets · Accessibility</p>
+                    <p class="mt-sm text-caption text-ink-mute"><a href="https://www.rit.edu/accesstechnology/tigerchat"
+                        target="_blank" rel="noopener" class="text-accent underline underline-offset-2">TigerChat</a> ·
+                      <a href="https://www.popsign.org/" target="_blank" rel="noopener"
+                        class="text-accent underline underline-offset-2">PopSign</a> · <a
+                        href="https://www.rit.edu/accesstechnology/" target="_blank" rel="noopener"
+                        class="text-accent underline underline-offset-2">Center on Access Technology</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="disclosure border-t border-line">
+              <summary class="flex items-start justify-between gap-lg py-lg">
+                <div class="min-w-0">
+                  <h3 class="text-headline font-medium">CHESS Health</h3>
+                  <p class="mt-xs text-body text-ink-mute" data-i18n="exp.chess.role">Software Developer Intern</p>
+                  <p class="mt-xs label-tight sm:hidden" data-i18n="exp.chess.dates">Jan 2022 - Aug 2022</p>
+                </div>
+                <div class="mt-[3px] flex shrink-0 items-center gap-md">
+                  <p class="hidden label sm:block" data-i18n="exp.chess.dates">Jan 2022 - Aug 2022</p>
+                  <svg class="disclosure-chevron text-ink-mute" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </summary>
+              <div class="disclosure-body">
+                <div>
+                  <div class="pb-lg">
+                    <ul class="bullets prose-measure space-y-sm text-body text-ink-mute">
+                      <li data-i18n="exp.chess.b1">Built backend services in Node.js with Express.js, and in ASP.NET Web
+                        API, for a behavioral health platform.</li>
+                      <li data-i18n="exp.chess.b2">Delivered dozens of REST endpoints across MySQL, MS SQL Server, and
+                        MongoDB, with Jest covering the suite.</li>
+                      <li data-i18n="exp.chess.b3">Shipped front-end features in Angular, React, and Vue.js.</li>
+                    </ul>
+                    <p class="mt-lg label-tight">Node.js · Express.js · Jest · ASP.NET · MySQL · MongoDB</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="border-t border-line" aria-hidden="true"></div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="anchor relative border-t border-line">
+        <div
+          class="pointer-events-none absolute -top-32 left-1/3 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(124,92,255,0.13),transparent_70%)]"
+          aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-[1120px] px-lg py-section">
+          <div class="flex items-center gap-md">
+            <span class="label text-accent">06</span>
+            <span class="label">~/projects</span>
+            <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="mt-md font-display text-display-xl font-medium" data-i18n="projects.title">Selected projects</h2>
+          <p class="mt-sm prose-measure text-body text-ink-mute" data-i18n="projects.subhead">Two I'd show you first,
+            and three more underneath.</p>
+
+          <div class="mt-xl grid gap-lg md:grid-cols-2">
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-panel-violet shadow-emit">
+              <div class="flex items-center gap-xs border-b border-white/10 px-md py-[9px]">
+                <span class="size-[9px] rounded-full bg-[#ff5f57]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#febc2e]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#28c840]" aria-hidden="true"></span>
+                <span class="ml-sm label-tight text-white/75">~/papertab.ts</span>
+              </div>
+              <div class="flex flex-1 flex-col p-lg lg:p-xl">
+                <h3 class="font-display text-display-md font-medium">Papertab</h3>
+                <p class="mt-xs label-tight text-white/75" data-i18n="projects.papertab.comment">Full-stack · live app
+                </p>
+                <p class="mt-md text-subhead" data-i18n="projects.papertab.body">
+                  Splitting the bill "evenly" is lazy and usually wrong. Add a receipt, check off exactly what each
+                  person ordered, and it works out individual tax and tip, tracks who's paid, and shows who still owes
+                  what, down to the cent. An AI ingestion path reads the receipt photo and extracts the merchant, line
+                  items, tax, and tip into structured JSON.
+                </p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-md pt-lg">
+                  <p class="label-tight text-white/75">Next.js · TypeScript · <span class="whitespace-nowrap">Tailwind
+                      CSS</span> · <span class="whitespace-nowrap">RESTful APIs</span> · PostgreSQL · Redis · <span
+                      class="whitespace-nowrap">AI Integration</span></p>
+                  <a href="https://papertab.xiangyushi.dev" target="_blank" rel="noopener"
+                    class="rounded-md bg-white px-md py-[9px] text-button font-medium text-canvas transition-opacity hover:opacity-90"
+                    data-i18n="projects.papertab.cta">Visit Papertab</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-panel-teal shadow-emit">
+              <div class="flex items-center gap-xs border-b border-white/10 px-md py-[9px]">
+                <span class="size-[9px] rounded-full bg-[#ff5f57]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#febc2e]" aria-hidden="true"></span>
+                <span class="size-[9px] rounded-full bg-[#28c840]" aria-hidden="true"></span>
+                <span class="ml-sm label-tight text-white/75">~/handwriting-gcn.py</span>
+              </div>
+              <div class="flex flex-1 flex-col p-lg lg:p-xl">
+                <h3 class="font-display text-display-md font-medium" data-i18n="projects.cr.title">AI-Powered Chinese
+                  Character Recognition &amp; Learning System</h3>
+                <p class="mt-xs label-tight text-white/75" data-i18n="projects.cr.comment">M.S. capstone · Jan 2025 -
+                  Dec 2025</p>
+                <p class="mt-md text-subhead" data-i18n="projects.cr.body">
+                  For my M.S. capstone I built a system that reads Chinese handwriting. Each character is modeled as a
+                  stroke graph, and a Graph Convolutional Network trained in PyTorch Geometric hit 99.0% top-1 accuracy
+                  across 2,000 character classes. I quantized the model and tuned inference to run locally on an M1 Mac,
+                  reaching 11 characters a second at 108ms p95 from raw Apple Pencil input.
+                </p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-md pt-lg">
+                  <p class="label-tight text-white/75">Python · <span class="whitespace-nowrap">PyTorch Geometric</span>
+                    · <span class="whitespace-nowrap">Graph Neural Networks</span> · <span
+                      class="whitespace-nowrap">Computer Vision</span></p>
+                  <p class="rounded-md bg-white/15 px-md py-[7px] font-mono text-micro text-white"
+                    data-i18n="projects.cr.stat">99.0% top-1 · 2,000 classes</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="md:col-span-2">
+              <h3 class="mt-xxl border-t border-line pt-lg font-display text-headline font-medium"
+                data-i18n="projects.more.title">More projects</h3>
+              <div class="mt-lg grid gap-lg md:grid-cols-3">
+
+                <article class="flex flex-col overflow-hidden rounded-xl panel">
+                  <p class="border-b border-line px-lg py-[9px] label-tight">~/newworld.ts</p>
+                  <div class="flex flex-1 flex-col p-lg">
+                    <h4 class="text-headline font-medium" data-i18n="projects.nw.title">New World — Board Game
+                      Competition Platform</h4>
+                    <p class="mt-xs label-tight" data-i18n="projects.nw.comment">B.S. capstone · Aug 2022 - May 2023</p>
+                    <p class="mt-md text-body text-ink-mute" data-i18n="projects.nw.body">A full-stack platform for
+                      board-game competitions that our capstone team built on Next.js and NestJS. I designed dozens of
+                      PostgreSQL-backed REST endpoints with JWT auth and role-based permissions, and it carried a
+                      hundred concurrent users through a live tournament.</p>
+                    <p class="mt-auto pt-lg label-tight">Next.js · NestJS · PostgreSQL</p>
+                  </div>
+                </article>
+
+                <article class="flex flex-col overflow-hidden rounded-xl panel">
+                  <p class="border-b border-line px-lg py-[9px] label-tight">~/http-server.cpp</p>
+                  <div class="flex flex-1 flex-col p-lg">
+                    <h4 class="text-headline font-medium">multiple-thread-http-server</h4>
+                    <p class="mt-xs label-tight">C++17 · Linux</p>
+                    <p class="mt-md text-body text-ink-mute" data-i18n="projects.http.body">An HTTP/1.1 server written
+                      from scratch in C++17 with a single-Reactor thread pool, edge-triggered epoll dispatch,
+                      hand-rolled HTTP parsing, and async logging. Mostly my way of understanding what actually sits
+                      underneath frameworks.</p>
+                    <div class="mt-auto flex flex-wrap items-center justify-between gap-sm pt-lg">
+                      <p class="label-tight">epoll · Reactor pattern</p>
+                      <a href="https://github.com/colimocha/multiple-thread-http-server" target="_blank" rel="noopener"
+                        class="text-caption text-accent underline underline-offset-2">GitHub</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="flex flex-col overflow-hidden rounded-xl panel">
+                  <p class="border-b border-line px-lg py-[9px] label-tight">~/research-agent.py</p>
+                  <div class="flex flex-1 flex-col p-lg">
+                    <h4 class="text-headline font-medium">agentic-research-assistant</h4>
+                    <p class="mt-xs label-tight">Python · AI agents</p>
+                    <p class="mt-md text-body text-ink-mute" data-i18n="projects.agent.body">A CLI agent that keeps
+                      going until it actually answers the question. It searches the web, does exact math, and keeps
+                      notes in a persistent notebook across steps.</p>
+                    <div class="mt-auto flex flex-wrap items-center justify-between gap-sm pt-lg">
+                      <p class="label-tight">LLM integration · CLI</p>
+                      <a href="https://github.com/colimocha/agentic-research-assistant" target="_blank" rel="noopener"
+                        class="text-caption text-accent underline underline-offset-2">GitHub</a>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Contact -->
+    <footer id="contact" class="anchor relative border-t border-line lg:pl-rail">
+      <div
+        class="pointer-events-none absolute -top-40 right-1/4 h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(127,231,255,0.09),transparent_70%)]"
+        aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1120px] px-lg py-section lg:pb-[112px]">
+        <div class="flex items-center gap-md">
+          <span class="label text-accent">07</span>
+          <span class="label">~/contact</span>
+          <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 class="mt-md font-display text-headline font-medium text-ink-mute" data-i18n="contact.exploring">What I keep
+          chewing on</h2>
+        <ul class="mt-md prose-measure space-y-sm text-body text-ink-mute">
+          <li data-i18n="contact.item1">How much of a service can one person actually own?</li>
+          <li data-i18n="contact.item2">Where do AI tools genuinely help, and where do they just move the work around?
+          </li>
+          <li data-i18n="contact.item3">Why do so many web apps still lock people out?</li>
+        </ul>
+
+        <p class="mt-xxl max-w-4xl font-display text-display-lg font-medium" data-i18n="contact.headline">If you're
+          building something and it's harder than it should be, that's the part I like.</p>
+        <p class="mt-md prose-measure text-body text-ink-mute" data-i18n="contact.location">Rochester, NY, and open to
+          relocating. I'm quick to reply.</p>
+
+        <div class="mt-xl flex flex-wrap items-center gap-md">
+          <a href="mailto:xiangyu.shi.dev@gmail.com"
+            class="inline-flex items-center gap-xs rounded-md bg-accent px-lg py-[11px] text-button font-medium text-canvas transition-opacity hover:opacity-90"><svg
+              width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>xiangyu.shi.dev@gmail.com</a>
+          <a href="resume.pdf"
+            class="inline-flex items-center gap-xs rounded-md border border-line px-lg py-[11px] text-button text-ink transition-colors hover:bg-raise"><svg
+              width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v5h6" />
+              <path d="M12 18v-6" />
+              <path d="m9 15 3 3 3-3" />
+            </svg><span data-i18n="hero.resume">Résumé</span></a>
+          <a href="https://github.com/colimocha" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-xs rounded-md border border-line px-lg py-[11px] text-button text-ink transition-colors hover:bg-raise"><svg
+              width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>GitHub</a>
+          <a href="https://linkedin.com/in/xiangyu-shi" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-xs rounded-md border border-line px-lg py-[11px] text-button text-ink transition-colors hover:bg-raise"><svg
+              width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+            </svg>LinkedIn</a>
+        </div>
+
+        <div class="mt-xxl border-t border-line pt-lg">
+          <p class="label">© <span data-year></span> <span data-i18n="footer.copy">Xiangyu Shi. All rights
+              reserved.</span></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================
+         Status bar. The second half of the IDE chrome: where you are, how
+         far through, and the current language — all readings, not decoration.
+         ================================================================ -->
+    <div role="region" aria-label="Page status" data-i18n-aria="status.region"
+      class="fixed bottom-0 left-0 right-0 z-40 hidden h-status items-center gap-lg border-t border-line bg-surface/90 px-lg backdrop-blur lg:flex">
+      <span class="label-tight">~/xiangyu/portfolio</span>
+
+      <div class="flex flex-1 items-center gap-sm">
+        <span class="label-tight text-ink" data-status-section>about</span>
+        <span class="relative h-px flex-1 bg-line" aria-hidden="true">
+          <span class="absolute inset-y-0 left-0 bg-accent" data-status-progress style="width:0"></span>
+        </span>
+        <span class="label-tight"><span data-status-index>01</span>/07</span>
+      </div>
+
+      <div class="relative" data-lang-switch>
+        <button type="button"
+          class="flex items-center gap-xs rounded label-tight text-ink transition-colors hover:text-accent"
+          aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle>
+          <span data-lang-current>EN</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div
+          class="absolute bottom-full right-0 z-50 mb-xs hidden min-w-[200px] overflow-hidden rounded-md border border-line-hi bg-raise shadow-glass"
+          role="menu" data-lang-menu>
+          <button type="button" role="menuitemradio" aria-checked="false" data-lang="en"
+            class="flex w-full px-md py-sm text-left text-caption text-ink transition-colors hover:bg-surface">English</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh"
+            class="flex w-full px-md py-sm text-left text-caption text-ink transition-colors hover:bg-surface">Simplified
+            Chinese (中文)</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="lib/i18n.js"></script>
+    <script>
+      (function () {
+        var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+        els.forEach(function (el) { el._originalHTML = el.innerHTML; });
+
+        var ariaEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+        ariaEls.forEach(function (el) { el._originalAria = el.getAttribute('aria-label'); });
+
+        var current = document.documentElement.getAttribute('data-lang') || 'en';
+
+        var langMenus = Array.prototype.slice.call(document.querySelectorAll('[data-lang-menu]'));
+        var langButtons = [];
+        langMenus.forEach(function (menu) {
+          langButtons = langButtons.concat(Array.prototype.slice.call(menu.querySelectorAll('[data-lang]')));
+        });
+        var langToggles = Array.prototype.slice.call(document.querySelectorAll('[data-lang-toggle]'));
+
+        function updateLangUI(lang) {
+          Array.prototype.slice.call(document.querySelectorAll('[data-lang-current]')).forEach(function (label) {
+            label.textContent = lang === 'zh' ? '中文' : 'EN';
+          });
+          // Scoped to the menu buttons on purpose. An unscoped [data-lang] would
+          // also match <html data-lang="..."> and put aria-checked on the root.
+          langButtons.forEach(function (btn) {
+            btn.setAttribute('aria-checked', String(btn.getAttribute('data-lang') === lang));
+          });
+        }
+
+        function applyLang(lang) {
+          els.forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (lang === 'zh') {
+              var v = window.I18N && window.I18N.zh && window.I18N.zh[key];
+              if (v == null) return;
+              el[v.indexOf('<') === -1 ? 'textContent' : 'innerHTML'] = v;
+            } else {
+              el.innerHTML = el._originalHTML;
+            }
+          });
+          ariaEls.forEach(function (el) {
+            var key = el.getAttribute('data-i18n-aria');
+            var v = lang === 'zh' && window.I18N && window.I18N.zh && window.I18N.zh[key];
+            el.setAttribute('aria-label', v || el._originalAria);
+          });
+          var meta = window.I18N && window.I18N.meta;
+          if (meta && meta.title[lang]) document.title = meta.title[lang];
+          var desc = document.querySelector('meta[name="description"]');
+          if (desc && meta && meta.description[lang]) desc.setAttribute('content', meta.description[lang]);
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+          document.documentElement.setAttribute('data-lang', lang);
+          current = lang;
+          updateLangUI(lang);
+          // The status bar mirrors the rail's label, so refresh it after the
+          // strings have been swapped.
+          if (typeof activeSection !== 'undefined') setActive(activeSection);
+        }
+
+        // Language dropdowns (mobile header and desktop status bar)
+        function closeLang() {
+          langMenus.forEach(function (m) { m.classList.add('hidden'); });
+          langToggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+        }
+        langToggles.forEach(function (toggle) {
+          var menu = toggle.parentElement.querySelector('[data-lang-menu]');
+          toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = menu.classList.toggle('hidden') === false;
+            toggle.setAttribute('aria-expanded', String(open));
+          });
+        });
+        langButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var lang = btn.getAttribute('data-lang');
+            applyLang(lang);
+            try { localStorage.setItem('lang', lang); } catch (e) { }
+            closeLang();
+          });
+        });
+        document.addEventListener('click', function (e) {
+          var inside = langToggles.some(function (t) { return t.contains(e.target); }) ||
+            langMenus.some(function (m) { return m.contains(e.target); });
+          if (!inside) closeLang();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLang();
+        });
+
+        // Mobile menu
+        var menuToggle = document.querySelector('[data-menu-toggle]');
+        var mobileMenu = document.querySelector('[data-menu]');
+        menuToggle.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('hidden') === false;
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+        // --- Rail scroll-spy + status bar ---------------------------------
+        var SECTIONS = ['about', 'roles', 'education', 'skills', 'experience', 'projects', 'contact'];
+        var railLinks = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+        var statusSection = document.querySelector('[data-status-section]');
+        var statusIndex = document.querySelector('[data-status-index]');
+        var statusProgress = document.querySelector('[data-status-progress]');
+        var activeSection = SECTIONS[0];
+
+        // Read the label straight off the rail rather than from a second copy of
+        // the strings, so the status bar is translated by whatever applyLang did.
+        function labelFor(id) {
+          var link = railLinks.filter(function (a) { return a.getAttribute('data-spy') === id; })[0];
+          var span = link && link.lastElementChild;
+          return span ? span.textContent.trim() : id;
+        }
+
+        function setActive(id) {
+          activeSection = id;
+          railLinks.forEach(function (a) {
+            a.setAttribute('aria-current', String(a.getAttribute('data-spy') === id));
+          });
+          if (statusSection) statusSection.textContent = labelFor(id);
+          if (statusIndex) {
+            var n = SECTIONS.indexOf(id) + 1;
+            statusIndex.textContent = (n < 10 ? '0' : '') + n;
+          }
+        }
+
+        function updateProgress() {
+          var doc = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = doc > 0 ? Math.min(1, Math.max(0, window.scrollY / doc)) : 0;
+          if (statusProgress) statusProgress.style.width = (pct * 100).toFixed(2) + '%';
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            var best = null;
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              if (!best || en.boundingClientRect.top < best.boundingClientRect.top) best = en;
+            });
+            if (best && best.target.id) setActive(best.target.id);
+          }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+          SECTIONS.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) io.observe(el);
+          });
+        }
+
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            updateProgress();
+            ticking = false;
+          });
+        }, { passive: true });
+
+        // Local time in the rail. Real information for anyone weighing a
+        // timezone difference; refreshed on the minute, not every second.
+        var clock = document.querySelector('[data-clock]');
+        if (clock) {
+          var tick = function () {
+            try {
+              clock.textContent = new Intl.DateTimeFormat('en-GB', {
+                hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York'
+              }).format(new Date());
+            } catch (e) {
+              clock.textContent = '';
+            }
+          };
+          tick();
+          window.setInterval(tick, 30000);
+        }
+
+        // Reveal first. Everything below can throw on a future markup edit, and
+        // if it does the body must not stay hidden behind .i18n-pending -- a
+        // blank page with no error is the worst possible failure here.
+        document.documentElement.classList.remove('i18n-pending');
+
+        try {
+          applyLang(current);
+          setActive(activeSection);
+          updateProgress();
+        } catch (e) {
+          // English content is already in the HTML and readable at this point.
+          if (window.console) window.console.error('[i18n] init failed', e);
+        }
+      })();
+    </script>
+  </body>
+
+</html>

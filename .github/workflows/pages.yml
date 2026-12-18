@@ -1,0 +1,58 @@
+name: Deploy portfolio site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # site/styles.css is committed so a bare checkout and deploy_clean.sh
+      # both work, but a committed artifact can go stale: Tailwind only emits
+      # classes it finds by scanning the source, so a class added to index.html
+      # without a rebuild has no CSS rule and renders unstyled, and nothing
+      # fails. Rebuilding here means the deployed stylesheet always matches the
+      # deployed markup.
+      #
+      # --include=dev is explicit on purpose. Tailwind is a devDependency, and
+      # an inherited NODE_ENV=production makes npm skip those: the install would
+      # succeed having installed nothing, then the build would fail on a missing
+      # binary. Reproduced locally, so the flag is here rather than relied on.
+      - name: Install
+        working-directory: site
+        run: npm ci --include=dev
+
+      - name: Build CSS
+        working-directory: site
+        run: npm run build
+
+      # npm ci writes node_modules inside ./site, the directory
+      # upload-pages-artifact publishes. Strip it or it ships with the site.
+      - name: Drop node_modules
+        working-directory: site
+        run: rm -rf node_modules
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - uses: actions/deploy-pages@v5
